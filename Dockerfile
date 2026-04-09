@@ -1,14 +1,14 @@
-# Use Java OpenJDK 17 (lightweight Alpine)
-FROM openjdk:17-jdk-alpine
+# Use lightweight OpenJDK 17
+FROM eclipse-temurin:17-jdk-alpine
 
-# Working directory inside container
+# Set working directory
 WORKDIR /app
 
-# Copy generated jar from target folder
+# Copy jar
 COPY target/cpbackend-0.0.1-SNAPSHOT.jar app.jar
 
-# Expose port 8080
+# Expose Spring Boot default port
 EXPOSE 8080
 
-# Start the Spring Boot app
+# Run the Spring Boot app
 ENTRYPOINT ["java", "-jar", "app.jar"]
